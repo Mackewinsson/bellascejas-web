@@ -1,6 +1,7 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import "./globals.css";
-import { SITE } from "@/lib/site";
+import { JsonLd } from "@/components/site/JsonLd";
+import { buildRootMetadata, buildSiteJsonLd } from "@/lib/seo";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -8,13 +9,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export const metadata: Metadata = {
-  title: {
-    default: `${SITE.name} — Realce facial y micropigmentación`,
-    template: `%s · ${SITE.name}`,
-  },
-  description: SITE.tagline,
-};
+export const metadata = buildRootMetadata();
 
 export default function RootLayout({
   children,
@@ -23,7 +18,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <JsonLd data={buildSiteJsonLd()} />
+        {children}
+      </body>
     </html>
   );
 }
